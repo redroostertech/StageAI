@@ -84,6 +84,7 @@ router.post('/generate-images', [
         space = await Space.create({
           property_id: property.id,
           name: `${roomType} - ${new Date().toLocaleDateString()}`,
+          room_type: roomType, // Use room_type field as defined in model
           type: roomType,
           prompt: prompt,
           status: 'generated',

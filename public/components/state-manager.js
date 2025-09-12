@@ -124,11 +124,11 @@ class StateManager {
         }
     }
     
-    // Save state to localStorage
+    // Save state to localStorage (excluding generatedSpaces - now stored in backend)
     saveToStorage() {
         try {
             localStorage.setItem('roomDecoratorProperties', JSON.stringify(this.state.properties));
-            localStorage.setItem('generatedSpaces', JSON.stringify(this.state.generatedSpaces));
+            // Don't save generatedSpaces to localStorage - they're stored in backend database
             localStorage.setItem('currentProvider', this.state.currentProvider);
             localStorage.setItem('selectedRoomType', this.state.selectedRoomType);
             localStorage.setItem('chatSelectedMode', this.state.chatSelectedMode);

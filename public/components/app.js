@@ -273,7 +273,7 @@ class App {
             }));
             
             this.stateManager.set('generatedSpaces', spaces);
-            this.stateManager.saveToStorage();
+            // No need to save to localStorage - data is in backend database
             
             console.log('Loaded recent spaces from backend:', spaces);
             return spaces;
@@ -935,12 +935,9 @@ class App {
         console.log('GeneratedSpaces after adding:', generatedSpaces);
         
         this.stateManager.set('generatedSpaces', generatedSpaces);
-        this.stateManager.saveToStorage();
+        // No need to save to localStorage - data is in backend database
         
-        console.log('After saveToStorage, localStorage contains:', {
-            properties: localStorage.getItem('roomDecoratorProperties'),
-            spaces: localStorage.getItem('generatedSpaces')
-        });
+        console.log('Generated space saved to state:', space);
         
         this.loadGeneratedSpaces();
         
@@ -1482,7 +1479,7 @@ class App {
             const generatedSpaces = this.stateManager.get('generatedSpaces');
             const updatedSpaces = generatedSpaces.filter(space => space.id !== spaceId);
             this.stateManager.set('generatedSpaces', updatedSpaces);
-            this.stateManager.saveToStorage();
+            // No need to save to localStorage - data is in backend database
             
             // Refresh the property view
             const currentProperty = this.stateManager.get('currentProperty');
