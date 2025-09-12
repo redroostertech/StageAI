@@ -230,6 +230,53 @@ class App {
             
             console.log('Room type selected:', roomType);
         });
+
+        // Fullscreen functionality
+        $(document).on('click', '.fullscreen-btn, .fullscreen-image', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const imageUrl = $(e.currentTarget).data('image-url');
+            if (imageUrl) {
+                this.openFullscreen(imageUrl);
+            }
+        });
+
+        // Close fullscreen
+        $(document).on('click', '.close-fullscreen-btn', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.closeFullscreen();
+        });
+
+        // Select image
+        $(document).on('click', '.select-image-btn', (e) => {
+            e.preventDefault();
+            const index = $(e.currentTarget).data('index');
+            const url = $(e.currentTarget).data('url');
+            const prompt = $(e.currentTarget).data('prompt');
+            this.selectImage(index, url, prompt);
+        });
+
+        // Load space
+        $(document).on('click', '.load-space-btn', (e) => {
+            e.preventDefault();
+            const spaceId = $(e.currentTarget).data('space-id');
+            this.loadSpace(spaceId);
+        });
+
+        // Load space from property
+        $(document).on('click', '.load-space-from-property-btn', (e) => {
+            e.preventDefault();
+            const spaceId = $(e.currentTarget).data('space-id');
+            this.loadSpaceFromProperty(spaceId);
+        });
+
+        // Delete space
+        $(document).on('click', '.delete-space-btn', (e) => {
+            e.preventDefault();
+            const spaceId = $(e.currentTarget).data('space-id');
+            this.deleteSpace(spaceId);
+        });
     }
     
     // Check backend status
@@ -616,9 +663,9 @@ class App {
                     <p class="text-sm text-gray-600">${result.prompt}</p>
                 </div>
                 <div class="relative group">
-                    <img src="${result.url}" alt="Decorated room ${index + 1}" class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer" onclick="app.openFullscreen('${result.url}')">
+                    <img src="${result.url}" alt="Decorated room ${index + 1}" class="w-full h-64 object-cover rounded-lg shadow-md cursor-pointer fullscreen-image" data-image-url="${result.url}">
                     <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 rounded-lg flex items-center justify-center">
-                        <button onclick="app.openFullscreen('${result.url}')" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center">
+                        <button class="fullscreen-btn opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center" data-image-url="${result.url}">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
                             </svg>
@@ -627,7 +674,7 @@ class App {
                     </div>
                 </div>
                 <div class="mt-2">
-                    <button onclick="app.selectImage(${index}, '${result.url}', '${result.prompt}')" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center">
+                    <button class="select-image-btn w-full bg-purple-600 text-white px-4 py-3 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center" data-index="${index}" data-url="${result.url}" data-prompt="${result.prompt}">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>
@@ -705,7 +752,7 @@ class App {
                 <div id="fullscreenOverlay" class="fixed inset-0 bg-black bg-opacity-90 z-[9999] flex items-center justify-center p-4" style="z-index: 9999;">
                     <div class="relative max-w-7xl max-h-full" onclick="event.stopPropagation()">
                         <img src="${imageUrl}" alt="Fullscreen view" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" onerror="console.error('Failed to load image:', this.src)">
-                        <button onclick="app.closeFullscreen(); event.stopPropagation();" class="absolute top-4 right-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all duration-200 z-10">
+                        <button class="close-fullscreen-btn absolute top-4 right-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all duration-200 z-10">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
@@ -1129,9 +1176,9 @@ class App {
             const spaceCard = $(`
                 <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
                     <div class="relative group">
-                        <img src="${space.thumbnail || space.results[0]?.url}" alt="${space.prompt}" class="w-full h-48 object-cover cursor-pointer" onclick="app.openFullscreen('${space.results[0]?.url}')">
+                        <img src="${space.thumbnail || space.results[0]?.url}" alt="${space.prompt}" class="w-full h-48 object-cover cursor-pointer" class="fullscreen-image" data-image-url="${space.results[0]?.url}">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-                            <button onclick="app.openFullscreen('${space.results[0]?.url}')" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-3 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center">
+                            <button class="fullscreen-image" data-image-url="${space.results[0]?.url}" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-3 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
                                 </svg>
@@ -1146,13 +1193,13 @@ class App {
                             <span>${new Date(space.createdAt).toLocaleDateString()}</span>
                         </div>
                         <div class="flex space-x-2">
-                            <button onclick="app.loadSpace('${space.id}')" class="flex-1 bg-purple-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center">
+                            <button class="load-space-btn flex-1 bg-purple-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center" data-space-id="${space.id}">
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                                 </svg>
                                 Load Space
                             </button>
-                            <button onclick="app.deleteSpace('${space.id}')" class="px-3 py-2 bg-red-100 text-red-600 rounded-lg text-sm hover:bg-red-200 transition-colors">
+                            <button class="delete-space-btn" data-space-id="${space.id}" class="px-3 py-2 bg-red-100 text-red-600 rounded-lg text-sm hover:bg-red-200 transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                 </svg>
@@ -1433,9 +1480,9 @@ class App {
             const spaceCard = $(`
                 <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden">
                     <div class="relative group">
-                        <img src="${space.thumbnail || space.results[0]?.url}" alt="${space.prompt}" class="w-full h-48 object-cover cursor-pointer" onclick="app.openFullscreen('${space.results[0]?.url}')">
+                        <img src="${space.thumbnail || space.results[0]?.url}" alt="${space.prompt}" class="w-full h-48 object-cover cursor-pointer" class="fullscreen-image" data-image-url="${space.results[0]?.url}">
                         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-                            <button onclick="app.openFullscreen('${space.results[0]?.url}')" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-3 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center">
+                            <button class="fullscreen-image" data-image-url="${space.results[0]?.url}" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-3 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-gray-100 flex items-center">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
                                 </svg>
@@ -1450,13 +1497,13 @@ class App {
                             <span>${new Date(space.createdAt).toLocaleDateString()}</span>
                         </div>
                         <div class="flex space-x-2">
-                            <button onclick="app.loadSpaceFromProperty('${space.id}')" class="flex-1 bg-purple-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center">
+                            <button class="load-space-from-property-btn" data-space-id="${space.id}" class="flex-1 bg-purple-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-purple-700 transition-colors font-medium flex items-center justify-center">
                                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                                 </svg>
                                 Load Space
                             </button>
-                            <button onclick="app.deleteSpace('${space.id}')" class="px-3 py-2 bg-red-100 text-red-600 rounded-lg text-sm hover:bg-red-200 transition-colors">
+                            <button class="delete-space-btn" data-space-id="${space.id}" class="px-3 py-2 bg-red-100 text-red-600 rounded-lg text-sm hover:bg-red-200 transition-colors">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                 </svg>
