@@ -687,7 +687,10 @@ class App {
     // Open image in fullscreen
     openFullscreen(imageUrl) {
         try {
+            console.log('=== FULLSCREEN DEBUG ===');
             console.log('Opening fullscreen for image:', imageUrl);
+            console.log('App object available:', !!window.app);
+            console.log('jQuery available:', !!window.$);
             
             if (!imageUrl) {
                 console.error('No image URL provided for fullscreen');
@@ -742,6 +745,13 @@ class App {
         $('#fullscreenOverlay').remove();
         $('body').removeClass('overflow-hidden');
         $(document).off('keydown.fullscreen');
+    }
+
+    // Test fullscreen functionality
+    testFullscreen() {
+        console.log('Testing fullscreen functionality...');
+        const testImageUrl = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMGYwIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzMzMzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkZ1bGxzY3JlZW4gVGVzdDwvdGV4dD48L3N2Zz4=';
+        this.openFullscreen(testImageUrl);
     }
     
     // Clear canvas
