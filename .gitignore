@@ -214,3 +214,8 @@ coverage/
 
 # Local development
 .local/
+
+# Database files
+data/*.db
+data/*.sqlite
+data/*.sqlite3
