@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'AI Room Decorator' %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/styles/chat.css">
+    <link rel="stylesheet" href="/styles/comparison.css">
+    <link rel="stylesheet" href="/styles/components.css">
+    
+    <style>
+        .drop-zone {
+            transition: all 0.3s ease;
+        }
+        .drop-zone.dragover {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        .loading-spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-wrap {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Fix for file input overlay causing jerky animations */
+        #dropZone {
+            position: relative;
+        }
+        
+        #fileInput {
+            cursor: default !important;
+        }
+        
+        #fileInput:hover {
+            cursor: default !important;
+        }
+        
+        /* Ensure dropzone hover effects work properly */
+        #dropZone:hover {
+            border-color: #3b82f6 !important;
+            background-color: #eff6ff !important;
+        }
+        
+        #dropZone:hover #fileInput {
+            cursor: pointer !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <%- include('partials/sidebar') %>
+    
+    <!-- Main Content -->
+    <div id="mainContent" class="ml-80 transition-all duration-300">
+        <div class="flex h-screen">
+            <!-- Left Content Area -->
+            <div class="flex-1 overflow-y-auto">
+                <div class="container mx-auto px-2 py-8">
+                    <%- include('partials/error-message') %>
+                    <%- include('partials/header') %>
+                    <%- include('partials/property-view') %>
+                    <%- include('partials/upload-section') %>
+                    <%- include('partials/prompt-section') %>
+                    <%- include('partials/generated-spaces') %>
+                    <%- include('partials/results-section') %>
+                </div>
+            </div>
+            
+            <%- include('partials/chat-sidebar') %>
+        </div>
+    </div>
+
+    <%- include('partials/modals') %>
+
+    <!-- Component Scripts -->
+    <script src="/components/state-manager.js"></script>
+    <script src="/components/chat-interface.js"></script>
+    <script src="/components/image-comparison.js"></script>
+    <script src="/components/mode-manager.js"></script>
+    <script src="/components/edit-history.js"></script>
+    <script src="/components/onboarding.js"></script>
+    <script src="/components/app.js"></script>
+</body>
+</html>

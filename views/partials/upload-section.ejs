@@ -1,0 +1,33 @@
+<!-- Upload Section -->
+<div id="uploadSection" class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+    <!-- Drop Zone -->
+    <div id="dropZone" class="drop-zone border-2 border-dashed border-gray-300 rounded-2xl p-16 text-center cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-all duration-300 group">
+        <div class="space-y-6">
+            <div class="mx-auto w-20 h-20 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <svg class="h-10 w-10 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+            </div>
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Upload an empty room and watch AI work its decorating magic!</h2>
+                <p class="text-xl font-semibold text-gray-700 mb-2">Drop your empty room here</p>
+                <p class="text-gray-500 text-lg">or click to browse and select an image</p>
+                <p class="text-sm text-gray-400 mt-2">Supports JPG, PNG, and other image formats</p>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: default; z-index: 10; pointer-events: auto;">
+        </div>
+    </div>
+
+    <!-- Preview Image -->
+    <div id="imagePreview" class="hidden mt-6">
+        <h3 class="text-lg font-medium text-gray-800 mb-3">Uploaded Image:</h3>
+        <div class="relative inline-block">
+            <img id="previewImg" class="max-w-full h-auto max-h-96 rounded-lg shadow-md" alt="Uploaded room">
+            <button id="removeImage" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
