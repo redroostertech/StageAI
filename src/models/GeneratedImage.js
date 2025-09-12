@@ -13,7 +13,7 @@ const defineGeneratedImage = (sequelize) => {
     },
     image_path: {
       type: DataTypes.STRING(500),
-      allowNull: false
+      allowNull: true
     },
     prompt: {
       type: DataTypes.TEXT,

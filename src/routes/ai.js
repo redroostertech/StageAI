@@ -32,12 +32,15 @@ router.post('/generate-images', [
       });
     }
 
-    const { prompt, provider, variations = 3, roomType = 'living room', base64Image } = req.body;
+    const { prompt, provider, variations = 3, roomType, base64Image } = req.body;
+    
+    // Ensure roomType is valid
+    const validRoomType = roomType && typeof roomType === 'string' ? roomType : 'living room';
 
     logger.info('Generating AI images', { 
       provider, 
       variations, 
-      roomType,
+      roomType: validRoomType,
       hasImage: !!base64Image 
     });
 
@@ -83,9 +86,9 @@ router.post('/generate-images', [
         // Create a new space for this generation session
         space = await Space.create({
           property_id: property.id,
-          name: `${roomType} - ${new Date().toLocaleDateString()}`,
-          room_type: roomType, // Use room_type field as defined in model
-          type: roomType,
+          name: `${validRoomType} - ${new Date().toLocaleDateString()}`,
+          room_type: validRoomType, // Use room_type field as defined in model
+          type: validRoomType,
           prompt: prompt,
           status: 'generated',
           metadata: {
