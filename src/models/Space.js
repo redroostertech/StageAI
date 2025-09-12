@@ -57,6 +57,14 @@ const defineSpace = (sequelize) => {
     metadata: {
       type: DataTypes.JSON,
       allowNull: true
+    },
+    property_id: {
+      type: DataTypes.UUID,
+      allowNull: false,
+      references: {
+        model: 'Property',
+        key: 'id'
+      }
     }
   });
 

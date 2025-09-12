@@ -34,6 +34,14 @@ const defineGeneratedImage = (sequelize) => {
     metadata: {
       type: DataTypes.JSON,
       allowNull: true
+    },
+    space_id: {
+      type: DataTypes.UUID,
+      allowNull: false,
+      references: {
+        model: 'Space',
+        key: 'id'
+      }
     }
   });
 
