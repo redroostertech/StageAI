@@ -30,6 +30,10 @@ const defineGeneratedImage = (sequelize) => {
     is_selected: {
       type: DataTypes.BOOLEAN,
       defaultValue: false
+    },
+    metadata: {
+      type: DataTypes.JSON,
+      allowNull: true
     }
   });
 

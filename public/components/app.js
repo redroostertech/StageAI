@@ -44,7 +44,9 @@ class App {
         this.setupEventListeners();
         this.checkBackendStatus();
         this.loadProperties();
-        this.loadGeneratedSpaces();
+        this.loadRecentSpaces().then(() => {
+            this.loadGeneratedSpaces();
+        });
         this.updatePropertyDropdown();
         this.updatePropertyDisplay();
         this.updateProviderUI();
@@ -236,6 +238,49 @@ class App {
             console.error('Error checking backend status:', error);
         }
     }
+
+    async loadRecentSpaces() {
+        try {
+            const response = await fetch('/api/ai/recent-spaces?limit=50', {
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('authToken') || ''}`
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to fetch recent spaces');
+            }
+            
+            const data = await response.json();
+            const spaces = data.data.spaces.map(space => ({
+                id: space.id,
+                name: space.name,
+                type: space.type,
+                prompt: space.prompt,
+                thumbnail: space.thumbnail,
+                status: space.status,
+                createdAt: space.createdAt,
+                propertyId: space.property?.id || 1, // Default to property 1
+                results: space.results.map(img => ({
+                    url: img.imageUrl,
+                    prompt: img.prompt,
+                    variation_index: img.variationIndex,
+                    imageId: img.metadata?.imageId
+                }))
+            }));
+            
+            this.stateManager.set('generatedSpaces', spaces);
+            this.stateManager.saveToStorage();
+            
+            console.log('Loaded recent spaces from backend:', spaces);
+            return spaces;
+        } catch (error) {
+            console.error('Error loading recent spaces:', error);
+            // Fallback to localStorage if backend fails
+            const localSpaces = this.stateManager.get('generatedSpaces') || [];
+            return localSpaces;
+        }
+    }
     
     
     // Handle file selection
@@ -395,6 +440,10 @@ class App {
 
             setTimeout(() => {
                 this.displayResults(results);
+                // Refresh recent spaces from backend
+                this.loadRecentSpaces().then(() => {
+                    this.loadGeneratedSpaces();
+                });
             }, 1000);
             
         } catch (error) {

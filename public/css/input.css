@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom component styles */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-soft border border-gray-100 p-6;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200;
+  }
+  
+  .dropdown {
+    @apply absolute top-full left-0 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-50;
+  }
+  
+  .loading-spinner {
+    @apply border-4 border-gray-200 border-t-primary-600 rounded-full animate-spin;
+  }
+}
+
+/* Custom animations */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-bounce-gentle {
+    animation: bounceGentle 2s infinite;
+  }
+}
+
+/* Custom styles for the room decorator app */
+.room-decorator {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.drop-zone {
+  transition: all 0.3s ease;
+}
+
+.drop-zone.dragover {
+  background-color: #dbeafe;
+  border-color: #3b82f6;
+  transform: scale(1.02);
+}
+
+.no-wrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix for file input overlay causing jerky animations */
+#dropZone {
+  position: relative;
+}
+
+#fileInput {
+  cursor: default !important;
+}
+
+#fileInput:hover {
+  cursor: default !important;
+}
+
+/* Ensure dropzone hover effects work properly */
+#dropZone:hover {
+  border-color: #3b82f6 !important;
+  background-color: #eff6ff !important;
+}
+
+#dropZone:hover #fileInput {
+  cursor: pointer !important;
+}
+
+/* Chat interface styles */
+.chat-message {
+  @apply p-4 rounded-lg mb-4 max-w-3xl;
+}
+
+.chat-message.user {
+  @apply bg-primary-50 border border-primary-200 ml-auto;
+}
+
+.chat-message.assistant {
+  @apply bg-gray-50 border border-gray-200 mr-auto;
+}
+
+.chat-input {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 resize-none;
+}
+
+/* Image comparison styles */
+.image-comparison {
+  @apply relative overflow-hidden rounded-lg shadow-medium;
+}
+
+.image-overlay {
+  @apply absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300;
+}
+
+/* Property and space cards */
+.property-card {
+  @apply bg-white rounded-xl shadow-soft border border-gray-100 p-6 hover:shadow-medium transition-shadow duration-200 cursor-pointer;
+}
+
+.space-card {
+  @apply bg-white rounded-xl shadow-soft border border-gray-100 overflow-hidden hover:shadow-medium transition-shadow duration-200;
+}
+
+/* Loading states */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+.skeleton-text {
+  @apply h-4 bg-gray-200 rounded w-3/4;
+}
+
+.skeleton-image {
+  @apply h-48 bg-gray-200 rounded;
+}
+
+/* Responsive grid */
+.grid-responsive {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+/* Status indicators */
+.status-active {
+  @apply bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-pending {
+  @apply bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-error {
+  @apply bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium;
+}

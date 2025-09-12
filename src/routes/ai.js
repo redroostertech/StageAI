@@ -67,6 +67,67 @@ router.post('/generate-images', [
         imageCount: images.length 
       });
 
+      // Save the generation session to database
+      let space;
+      try {
+        // Create or get the current property (for now, use a default property)
+        let property = await Property.findOne({ where: { name: 'Default Property' } });
+        if (!property) {
+          property = await Property.create({
+            name: 'Default Property',
+            address: 'Default Address',
+            description: 'Default property for AI generations'
+          });
+        }
+
+        // Create a new space for this generation session
+        space = await Space.create({
+          property_id: property.id,
+          name: `${roomType} - ${new Date().toLocaleDateString()}`,
+          type: roomType,
+          prompt: prompt,
+          status: 'generated',
+          metadata: {
+            provider: provider,
+            variations: images.length,
+            generatedAt: new Date().toISOString()
+          }
+        });
+
+        // Save each generated image
+        const savedImages = [];
+        for (const image of images) {
+          const savedImage = await GeneratedImage.create({
+            space_id: space.id,
+            image_url: image.url,
+            prompt: image.prompt,
+            variation_index: image.variation_index || 0,
+            provider: provider,
+            metadata: {
+              imageId: image.imageId,
+              originalPrompt: prompt
+            }
+          });
+          savedImages.push(savedImage);
+        }
+
+        // Update space with thumbnail (first image)
+        if (savedImages.length > 0) {
+          await space.update({
+            thumbnail: savedImages[0].imageUrl
+          });
+        }
+
+        logger.info('Generation session saved to database', {
+          spaceId: space.id,
+          imageCount: savedImages.length
+        });
+
+      } catch (dbError) {
+        logger.error('Database save error:', dbError);
+        // Continue with response even if database save fails
+      }
+
       res.json({
         success: true,
         data: {
@@ -74,7 +135,8 @@ router.post('/generate-images', [
           prompt,
           provider,
           roomType,
-          variations: images.length
+          variations: images.length,
+          spaceId: space?.id || null
         }
       });
 
@@ -91,6 +153,95 @@ router.post('/generate-images', [
     res.status(500).json({
       success: false,
       error: 'Failed to generate images'
+    });
+  }
+});
+
+// @desc    Get recent spaces
+// @route   GET /api/ai/recent-spaces
+// @access  Private
+router.get('/recent-spaces', async (req, res) => {
+  try {
+    const { limit = 10 } = req.query;
+    
+    logger.info('Fetching recent spaces', { limit });
+
+    const spaces = await Space.findAll({
+      where: { status: 'generated' },
+      include: [
+        {
+          model: GeneratedImage,
+          as: 'generatedImages',
+          order: [['variation_index', 'ASC']]
+        },
+        {
+          model: Property,
+          as: 'property'
+        }
+      ],
+      order: [['createdAt', 'DESC']],
+      limit: parseInt(limit)
+    });
+    
+    logger.info('Found spaces', { count: spaces.length });
+
+    res.json({
+      success: true,
+      data: {
+        spaces: spaces.map(space => ({
+          id: space.id,
+          name: space.name,
+          type: space.type,
+          prompt: space.prompt,
+          thumbnail: space.thumbnail,
+          status: space.status,
+          createdAt: space.createdAt,
+          results: (space.generatedImages || []).map(img => ({
+            imageUrl: img.image_url,
+            prompt: img.prompt,
+            variationIndex: img.variation_index,
+            metadata: img.metadata
+          })),
+          property: space.property ? {
+            id: space.property.id,
+            name: space.property.name
+          } : null
+        }))
+      }
+    });
+
+  } catch (error) {
+    logger.error('Error fetching recent spaces:', error);
+    res.status(500).json({
+      success: false,
+      error: `Failed to fetch recent spaces: ${error.message}`
+    });
+  }
+});
+
+// @desc    Test database connection
+// @route   GET /api/ai/test-db
+// @access  Private
+router.get('/test-db', async (req, res) => {
+  try {
+    const spaceCount = await Space.count();
+    const propertyCount = await Property.count();
+    const imageCount = await GeneratedImage.count();
+    
+    res.json({
+      success: true,
+      data: {
+        spaceCount,
+        propertyCount,
+        imageCount,
+        message: 'Database connection successful'
+      }
+    });
+  } catch (error) {
+    logger.error('Database test error:', error);
+    res.status(500).json({
+      success: false,
+      error: `Database test failed: ${error.message}`
     });
   }
 });

@@ -43,8 +43,20 @@ const defineSpace = (sequelize) => {
       allowNull: true
     },
     status: {
-      type: DataTypes.ENUM('active', 'inactive', 'archived'),
+      type: DataTypes.ENUM('active', 'inactive', 'archived', 'generated'),
       defaultValue: 'active'
+    },
+    type: {
+      type: DataTypes.STRING(50),
+      allowNull: true
+    },
+    thumbnail: {
+      type: DataTypes.STRING(500),
+      allowNull: true
+    },
+    metadata: {
+      type: DataTypes.JSON,
+      allowNull: true
     }
   });
 
