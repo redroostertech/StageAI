@@ -557,8 +557,10 @@ class ImageComparison {
         // Close dropdown when clicking outside
         $(document).on('click', (e) => {
             // Only close if clicking outside the chat dropdown specifically
+            // Also exclude fullscreen overlay to prevent conflicts
             if (!$(e.target).closest('#chatModeDropdownBtn, #chatModeDropdown').length && 
-                !$(e.target).hasClass('chat-mode-option')) {
+                !$(e.target).hasClass('chat-mode-option') &&
+                !$(e.target).closest('#fullscreenOverlay').length) {
                 $('#chatModeDropdown').addClass('hidden');
                 console.log('Chat dropdown closed by outside click');
             }

@@ -140,7 +140,8 @@ class App {
         
         // Close AI provider dropdown when clicking outside
         $(document).on('click', (e) => {
-            if (!$(e.target).closest('#aiProviderDropdown, #aiProviderDropdownBtn').length) {
+            if (!$(e.target).closest('#aiProviderDropdown, #aiProviderDropdownBtn').length &&
+                !$(e.target).closest('#fullscreenOverlay').length) {
                 $('#aiProviderDropdown').addClass('hidden');
             }
         });
@@ -160,7 +161,8 @@ class App {
         
         // Close dropdowns when clicking outside
         $(document).on('click', (e) => {
-            if (!$(e.target).closest('#projectDropdown, #projectDropdownBtn').length) {
+            if (!$(e.target).closest('#projectDropdown, #projectDropdownBtn').length &&
+                !$(e.target).closest('#fullscreenOverlay').length) {
                 $('#projectDropdown').addClass('hidden');
             }
         });
@@ -208,7 +210,8 @@ class App {
         
         // Close dropdown when clicking outside
         $(document).on('click', (e) => {
-            if (!$(e.target).closest('#roomTypeDropdownBtn, #roomTypeDropdown').length) {
+            if (!$(e.target).closest('#roomTypeDropdownBtn, #roomTypeDropdown').length &&
+                !$(e.target).closest('#fullscreenOverlay').length) {
                 $('#roomTypeDropdown').addClass('hidden');
             }
         });
@@ -696,10 +699,10 @@ class App {
             
             // Create fullscreen overlay
             const fullscreenHtml = `
-                <div id="fullscreenOverlay" class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4">
+                <div id="fullscreenOverlay" class="fixed inset-0 bg-black bg-opacity-90 z-[9999] flex items-center justify-center p-4" style="z-index: 9999;">
                     <div class="relative max-w-7xl max-h-full" onclick="event.stopPropagation()">
                         <img src="${imageUrl}" alt="Fullscreen view" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" onerror="console.error('Failed to load image:', this.src)">
-                        <button onclick="app.closeFullscreen(); event.stopPropagation();" class="absolute top-4 right-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all duration-200">
+                        <button onclick="app.closeFullscreen(); event.stopPropagation();" class="absolute top-4 right-4 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full transition-all duration-200 z-10">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
